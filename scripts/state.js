@@ -1,3 +1,4 @@
+//add sorting and filtering logic
 import { storage } from './storage.js';
 
 export class State {
