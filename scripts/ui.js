@@ -1,3 +1,4 @@
+//add UI and interaction logic
 import { highlightMatches, escapeHtml } from './search.js';
 
 export class UI {
