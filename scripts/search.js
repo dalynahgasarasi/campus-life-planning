@@ -1,3 +1,4 @@
+//regex search
 export function highlightMatches(text, regex) {
   if (!regex || !text) return text;
 
