@@ -1,0 +1,2 @@
+Campus Life Planner is meant to help sudents stay organised with they work. The Dasbord section displays weekly time cap, tasks completed and recent activities. The student is able to keep track of their tasks, add tasks, edit them and delete them The student can also keep track of time by setting a weeky time goal Here is the link: https://dalynahgasarasi.github.io/campus-life-planning/ and demo video:
+
