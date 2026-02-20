@@ -132,12 +132,15 @@ export const validators = {
     const dateResult = this.date.validate(data.date);
     if (!dateResult.valid) {
       errors.date = dateResult.message;
-    }
+    } else {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (date < today){
-      return { valid:false, message: 'Due date must be a fuure date'};
+    const dueDate = new Date(data.date);
+    dueDate.setHours(0, 0, 0, 0);
+    if (dueDate < today) {
+      return { valid: false, message: 'Due date must be a future date' };
     }
+  }
 
     const durationResult = this.duration.validate(data.duration);
     if (!durationResult.valid) {
