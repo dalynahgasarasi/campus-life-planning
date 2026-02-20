@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Life Planning</title>
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <div class="header-container">
+      <h1> Campus Life Planning</h1>
+    </div>
+  </header>
+  <nav>
+    <ul class="nav-list">
+      <li><button type="button" class="nav-btn" data-page="dashboard">Dashboard</button></li>
+      <li><button type="button" class="nav-btn" data-page="tasks">Task</button></li>
+      <li><button type="button" class="nav-btn" data-page="add">Add Tasks</button></li>
+      <li><button type="button" class="nav-btn" data-page="settings">Settings</button></li>
+      <li><button type="button" class="nav-btn" data-page="about">About</button></li>
+
+    </ul>
+  </nav>
+  <main class="main-content" id="main-content">
+    <div class="container">
+      <section id="page-dashboard" class="page active" aria-labelledby="dashboard-section">
+        <h2 id="dashboard-section">Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Tasks Completed</h3>
+            <p class="stats-value" id="stat-total">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Hours</h3>
+            <p class="stats-value" id="stat-hours">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Top Tag</h3>
+            <p class="stats-value" id="stat-tag">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Last 7 days</h3>
+            <p class="stats-value" id="stat-recent">0</p>
+          </div>
+        </div>
+        <div class="cap-section">
+          <h3>Weekly Time Cap</h3>
+          <div class="cap-bar-container">
+            <div class="cap-bar" id="cap-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="0"></div>
+          </div>
+          <p class="cap-info">
+            <span id="cap-current">0</span> / <span id="cap-target">40</span> hours
+          </p>
+          <div role="status" aria-live="polite" aria-atomic="true" class="cap-message" id="cap-message"></div>
+        </div>
+        <div class="chart-container">
+          <h3>Recent Activity</h3>
+          <div class="simple-chart" id="activity-chart"></div>
+        </div>
+      </section>
+      <section id="page-tasks" class="page" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">All Tasks</h2>
+        <div class="search-controls">
+          <div class="search-box">
+            <label for="search-input">Search (Regex)</label>
+            <input type="text" id="search-input" placeholder="Enter search pattern (study|homework)" aria-describedby="search-help"/>
+            <div class="search-options">
+              <label>
+                <input type="checkbox" id="search-case"/>
+                Case sensitive
+              </label>
+            </div>
+            <div role="status" aria-live="polite" class="search-status" id="search-status"></div>
+            <p id="search-help" class="help-text">Use regex patterns to search. Examples: ^@homework, \d{2}:\d{2},
+              (study|review)</p>
+          </div>
+          <div class="sort-controls">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="date-desc">Date (newest first)</option>
+              <option value="date-asc">Date (oldest first)</option>
+              <option value="title-asc">Title (A-Z)</option>
+              <option value="title-desc">Title (Z-A)</option>
+              <option value="duration-desc">Duration (high-low)</option>
+              <option value="duration-asc">Duration (low-high)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-container">
+          <table id="tasks-table" class="tasks-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Due Date</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Tag</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-tbody">
+              <tr>
+                <td colspan="5" class="empty-state">No tasks yet. Add your first task to get started!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="mobile-cards"></div>
+      </section>
+      <section id="page-add" class="page" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add Task</h2>
+        <form id="task-form" class="task-form" novalidate>
+          <input type="hidden" id="task-id"/>
+          <div class="form-group">
+            <label for="task-title">Title <span class="required">*</span></label>
+            <input type="text" id="task-title" required aria-required="true" aria-describedby="title-error title-help"/>
+            <p id="title-help" class="help-text">No leading/trailing spaces, no double spaces</p>
+            <div role="alert" class="error-message" id="title-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="task-date">Due Date <span class="required">*</span></label>
+            <input type="text" id="task-date" placeholder="YYYY-MM-DD" required aria-required="true" aria-describedby="date-error date-help"/>
+            <p id="date-help" class="help-text">Format: YYYY-MM-DD. Must be a future date.</p>
+            <div role="alert" class="error-message" id="date-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="task-duration">Duration (hours) <span class="required">*</span></label>
+            <input type="text" id="task-duration" placeholder="60" required aria-required="true" aria-describedby="duration-error duration-help"/>
+            <p id="duration-help" class="help-text">Enter a positive number. Can include decimals (e.g., 1.5)</p>
+            <div role="alert" class="error-message" id="duration-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="task-tag">Tag</label>
+            <input type="text" id="task-tag" placeholder="study, homework" aria-required="true" aria-describedby="tag-error tag-help"/>
+            <datalist id="tag-suggestions">
+              <option value="study">
+              <option value="homework">
+              <option value="exercise">
+              <option value="project">  
+              <option value="meeting">
+              <option value="leisure">
+            </datalist>
+            <p id="tag-help" class="help-text"> Use letters, spaces and hyphens only</p>
+            <div role="alert" class="error-message" id="tag-error"></div>
+          </div>
+          <div class="form-group">
+            <label for="task-notes">Notes</label>
+            <textarea id="task-notes" placeholder="Additional details about the task" aria-describedby="notes-help"></textarea>
+          </div>
+          <p id="notes-help" class="help-text">Optional notes about the task</p>
+          <div role="alert" class="error-message" id="notes-error"></div>
+          <div id="form-status" class="form-status"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="save-button">
+              <span id="form-submit-text">Add Task</span>
+            </button>
+            <button type="button" class="btn-secondary" id="cancel-button">Cancel</button>
+          </div>
+        </form>
+      </section>
+      <section id="page-settings" class="page" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Settings</h2>
+        <div class="settings-section">
+          <h3>Time Unit</h3>
+            <div class="form-group">
+              <label for="time-unit">Display time unit</label>
+              <select id="time-unit">
+                <option value="hours">Hours</option>
+                <option value="minutes">Minutes</option>
+              </select>
+            </div>
+              <p id="unit-help" class="help-text">Choose how you want to track time: in hours or minutes.</p>
+          <h4>Weekly Time Cap</h4>
+          <div class="form-group">
+            <label for="weekly-cap">Hours per week</label>
+            <input type="number" id="weekly-cap" min="1" max="168" value="40" aria-describedby="cap-help"/>
+            <p id="cap-help" class="help-text">Set your weekly time goal (1-168 hours).</p>
+          </div>
+        </div>
+        <div class="settings-section">
+          <h3>Data Management</h3>
+          <div class="settings-row">
+            <button type="button" class="btn-secondary" id="export-button">Export JSON</button>
+            <label class="btn-secondary" role="button">
+              Import JSON
+              <input type="file" id="import-input" accept=".json" style="display: none"/>
+            </label>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary" id="reset-button">Clear All Data</button>
+        <div role="status" aria-live="polite" class="settings-message" id="settings-status"></div>
+      </section>
+      <div class="settings-section">
+        <h3>Accessibility</h3>
+        <label>
+          <input type="checkbox" id="reduce-motion"/>
+        </label>
+        </div>
+      <section id="page-about" class="page" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>Welcome to Campus Life Planning! It is designed to help you manage your academic tasks and time effectively.</p>
+        <h3>Contact</h3>
+        <p>Created by Dalynah Gasarasi</p>
+        <ul class="contact-list">
+          <li>Email: <a href="d.gasarasi@alustudent.com">d.gasarasi@alustudent.com</a></li>
+          <li>GitHub: <a href="https://github.com/dalynahgasarasi">dalynahgasarasi</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="footer-container">
+    <p>Campus Life Planning &copy; 2026.</p>
+    </div>
+  </footer>
+  <div role="status" aria-live="assertive" aria-atomic="true" class="sr-only" id="alert-region"></div>
+  <script type="module" src="./scripts/main.js"></script>
+</body>
+</html>
