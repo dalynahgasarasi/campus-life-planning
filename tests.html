@@ -134,7 +134,6 @@
       }
     }
 
-    // Title validation tests
     test('Title: Valid title passes', () => {
       const result = validators.title.validate('Study for exam');
       assert(result.valid, 'Valid title should pass');
@@ -156,7 +155,6 @@
       assert(!result.valid, 'Empty title should fail');
     });
 
-    // Date validation tests
     test('Date: Valid date passes (YYYY-MM-DD)', () => {
       const result = validators.date.validate('2025-10-15');
       assert(result.valid, 'Valid date should pass');
@@ -174,7 +172,6 @@
       assert(!result.valid, 'Invalid month should fail');
     });
 
-    // Duration validation tests
     test('Duration: Valid integer passes', () => {
       const result = validators.duration.validate('90');
       assert(result.valid, 'Valid duration should pass');
@@ -196,7 +193,6 @@
       assert(!result.valid, 'Duration over 1440 should fail');
     });
 
-    // Tag validation tests
     test('Tag: Valid tag passes', () => {
       const result = validators.tag.validate('homework');
       assert(result.valid, 'Valid tag should pass');
@@ -218,7 +214,6 @@
       assert(!result.valid, 'Tag with special chars should fail');
     });
 
-    // Duplicate words detection
     test('Duplicate Words: Detects duplicate words', () => {
       const result = validators.duplicateWords.validate('study study for exam');
       assert(!result.valid, 'Duplicate consecutive words should be detected');
@@ -228,7 +223,6 @@
       assert(result.valid, 'No duplicates should pass');
     });
 
-    // Regex search tests
     test('Regex Search: Valid pattern compiles', () => {
       const result = testRegexPattern('study|homework');
       assert(result.valid, 'Valid regex should compile');
@@ -246,7 +240,6 @@
       assert(result.valid, 'Back-reference pattern should compile');
     });
 
-    // Highlight matches tests
     test('Highlight: Matches are highlighted', () => {
       const regex = /study/gi;
       const result = highlightMatches('I need to study for the exam', regex);
@@ -258,7 +251,6 @@
       assert(result.includes('&lt;script&gt;'), 'HTML should be escaped');
     });
 
-    // Import validation tests
     test('Import Validation: Valid data passes', () => {
       const data = [{
         id: 'task_1',
@@ -303,7 +295,6 @@
       assert(!result.valid, 'Non-array should fail');
     });
 
-    // Combined validation tests
     test('ValidateAll: All valid fields pass', () => {
       const data = {
         title: 'Study for exam',
