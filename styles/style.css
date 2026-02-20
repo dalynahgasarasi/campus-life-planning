@@ -41,7 +41,7 @@ input, select, textarea {
     padding: 0.5rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background-color: var(--surface);
+    background-color: var(--surface2);
     color: var(--text);
 }
 .skip-link {
