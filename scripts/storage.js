@@ -1,3 +1,4 @@
+//add local storage logic
 const STORAGE_KEY = 'campusLifePlannerTasks';
 const SETTINGS_KEY = 'campusLifePlannerSettings';
 
